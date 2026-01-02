@@ -1,0 +1,59 @@
+/* :host {
+  display: block;
+} */
+// styles: [`
+//     :host {
+//       display: block;
+//     }
+//     .material-icons {
+//       font-size: 24px;
+//       transition: margin-right 0.5s ease-in-out;
+//     }
+//     .active-link {
+//       @apply bg-gray-700;
+//       transition: all 0.5s ease-in-out;
+//     }
+//     .active-link {
+//       @apply rounded-md;
+//     }
+//     :host-context(.w-[74px]) .active-link {
+//       @apply rounded-full bg-blue-500;
+//       width: 40px;
+//       height: 40px;
+//       display: flex;
+//       align-items: center;
+//       justify-content: center;
+//     }
+//     :host-context(.w-[74px]) .active-link i {
+//       color: white;
+//     }
+//   `],
+
+
+:host {
+  display: block;
+}
+
+.material-icons {
+  font-size: 24px;
+  transition: margin-right 0.5s ease-in-out;
+}
+
+.active-link {
+  @apply bg-gray-700 rounded-md;
+  transition: all 0.5s ease-in-out;
+}
+
+// Escapando los corchetes para evitar el error en SCSS
+:host-context(.w-\[74px\]) .active-link {
+  @apply rounded-full bg-blue-500;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:host-context(.w-\[74px\]) .active-link i {
+  color: white;
+}

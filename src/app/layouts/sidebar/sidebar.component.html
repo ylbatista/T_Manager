@@ -1,0 +1,139 @@
+<!-- <div class="fixed top-0 left-0 h-full transition-all duration-300 ease-in-out p-[5px] pt-[87px]"
+  [class.w-[266px]]="isExpanded" [class.w-[74px]]="!isExpanded" (mouseenter)="expandOnHover()"
+  (mouseleave)="collapseOnLeave()">
+  <div class="h-full bg-gray-800 text-white p-4 rounded-lg">
+    <button (click)="toggleSidebar()"
+      class="w-full p-2 mb-4 bg-blue-500 text-white rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-300 flex items-center justify-center">
+      <i class="material-icons">{{ isExpanded ? 'menu_open' : 'menu' }}</i>
+      @if (isExpanded) {
+      <span class="ml-2 transition-opacity duration-300" [class.opacity-0]="!isExpanded">Contraer menú</span>
+      }
+    </button>
+    <nav>
+      @for (item of menuItems; track item.route) {
+      <a [routerLink]="item.route" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}"
+        (click)="onMenuItemClick()"
+        class="flex items-center p-2 hover:bg-gray-700 rounded-md mb-2 transition-colors duration-200"
+        [class.justify-center]="!isExpanded" [title]="item.label">
+        <i class="material-icons" [class.mr-2]="isExpanded">{{ item.icon }}</i>
+        <span class="transition-all duration-300 overflow-hidden" [class.w-0]="!isExpanded"
+          [class.w-auto]="isExpanded">{{ item.label }}</span>
+      </a>
+      }
+      <div class="relative">
+        <button (click)="toggleDropdown()"
+          class="w-full flex items-center p-2 hover:bg-gray-700 rounded-md mb-2 transition-colors duration-200"
+          [class.bg-gray-700]="isDropdownOpen" [class.justify-center]="!isExpanded">
+          <i class="material-icons" [class.mr-2]="isExpanded">more_vert</i>
+          @if (isExpanded) {
+          <span class="transition-all duration-300 overflow-hidden" [class.w-0]="!isExpanded"
+            [class.w-auto]="isExpanded">Más opciones</span>
+          <i class="material-icons ml-auto transition-opacity duration-300" [class.opacity-0]="!isExpanded">
+            {{ isDropdownOpen ? 'expand_less' : 'expand_more' }}
+          </i>
+          }
+        </button>
+        @if (isDropdownOpen) {
+        <div class="absolute left-0 w-full bg-gray-700 rounded-md mt-1 py-1 z-10">
+          @for (item of dropdownItems; track item.label) {
+          <button (click)="item.action()"
+            class="w-full flex items-center p-2 hover:bg-gray-600 transition-colors duration-200"
+            [class.justify-center]="!isExpanded">
+            <i class="material-icons" [class.mr-2]="isExpanded">{{ item.icon }}</i>
+            <span class="transition-all duration-300 overflow-hidden" [class.w-0]="!isExpanded"
+              [class.w-auto]="isExpanded">{{ item.label }}</span>
+          </button>
+          }
+        </div>
+        }
+      </div>
+    </nav>
+  </div>
+</div> -->
+
+
+<div
+  class="fixed top-0 left-0 h-full transition-all duration-300 ease-in-out p-[5px] pt-[92px]"
+  [ngClass]="{
+    'w-[266px] z-50': isExpanded,
+    'w-[74px] z-10': !isExpanded
+  }"
+  (mouseenter)="expandOnHover()"
+  (mouseleave)="collapseOnLeave()"
+>
+  <div class="h-full bg-gray-800 text-white p-4 rounded-lg">
+    <button
+      (click)="toggleSidebar()"
+      class="w-full p-2 mb-4 bg-blue-500 text-white rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-300 flex items-center justify-center"
+    >
+      <i class="material-icons">{{ isExpanded ? 'menu_open' : 'menu' }}</i>
+      <span class="ml-2 transition-opacity duration-300" *ngIf="isExpanded">Contraer menú</span>
+    </button>
+    <nav>
+      <a
+        *ngFor="let item of menuItems;"
+        [routerLink]="item.route"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="onMenuItemClick()"
+        class="flex items-center p-2 hover:bg-gray-700 rounded-md mb-2 transition-colors duration-200"
+        [class.justify-center]="!isExpanded"
+        [title]="item.label"
+      >
+        <i class="material-icons" [class.mr-2]="isExpanded">{{ item.icon }}</i>
+        <span
+          class="transition-all duration-300 overflow-hidden"
+          [class.w-0]="!isExpanded"
+          [class.w-auto]="isExpanded"
+        >
+          {{ item.label }}
+        </span>
+      </a>
+
+      <!-- Dropdown Menu -->
+      <div class="relative">
+        <button
+          (click)="toggleDropdown()"
+          class="w-full flex items-center p-2 hover:bg-gray-700 rounded-md mb-2 transition-colors duration-200"
+          [class.bg-gray-700]="isDropdownOpen"
+          [class.justify-center]="!isExpanded"
+        >
+          <i class="material-icons" [class.mr-2]="isExpanded">more_vert</i>
+          <span
+            class="transition-all duration-300 overflow-hidden"
+            *ngIf="isExpanded"
+            [class.w-0]="!isExpanded"
+            [class.w-auto]="isExpanded"
+          >
+            Más opciones
+          </span>
+          <i
+            class="material-icons ml-auto transition-opacity duration-300"
+            *ngIf="isExpanded"
+            [class.opacity-0]="!isExpanded"
+          >
+            {{ isDropdownOpen ? 'expand_less' : 'expand_more' }}
+          </i>
+        </button>
+
+        <div *ngIf="isDropdownOpen" class="absolute left-0 w-full bg-gray-700 rounded-md mt-1 py-1 z-20">
+          <button
+            *ngFor="let item of dropdownItems; trackBy: trackByLabel"
+            (click)="item.action()"
+            class="w-full flex items-center p-2 hover:bg-gray-600 transition-colors duration-200"
+            [class.justify-center]="!isExpanded"
+          >
+            <i class="material-icons" [class.mr-2]="isExpanded">{{ item.icon }}</i>
+            <span
+              class="transition-all duration-300 overflow-hidden"
+              [class.w-0]="!isExpanded"
+              [class.w-auto]="isExpanded"
+            >
+              {{ item.label }}
+            </span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>

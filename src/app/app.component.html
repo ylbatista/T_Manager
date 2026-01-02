@@ -1,0 +1,17 @@
+<app-header/>
+<div class="flex h-screen">
+  <app-sidebar
+    [expanded]="isSidebarExpanded"
+    (toggleSidebarEvent)="toggleSidebar()"
+    (clickOutside)="onClickOutside()">
+  </app-sidebar>
+  <main class="flex-grow p-4 transition-all duration-300 ease-in-out"
+        [class.ml-64]="isSidebarExpanded"
+        [class.ml-16]="!isSidebarExpanded">
+
+    <div class="pt-20">
+      <router-outlet></router-outlet>
+    </div>
+
+  </main>
+</div>

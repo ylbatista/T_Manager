@@ -1,0 +1,180 @@
+<div class="lg:px-1 md:px-1 ng-star-inserted">
+
+  <p-toast />
+
+  <div class="surface-card p-4 shadow-2 border-round">
+    <div class="mb-3 flex align-items-center justify-content-between" style="position: relative;">
+      <div class="flex align-items-center">
+        <span class="text-xl font-medium text-900"> Lunes 12 de Octubre de 2024</span>
+      </div>
+
+      <div>
+
+        @switch ( taskStatusService.taskState()) {
+
+          @case('cerrado'){
+
+            <!-- <mat-chip-option
+              class="f-s-14" color="warn"
+              style="margin-right: 8px; background-color: red;"
+              [selected]="true"
+              [disabled]="true"
+                >Tarea cerrada
+            </mat-chip-option> -->
+            Tarea cerrada
+
+          }
+
+          @case ('reanudado') {
+
+            <i
+              pTooltip="Tarea Reanudada"
+              tooltipPosition="left"
+              placeholder="Top"
+              class="pi pi-spin pi-cog"
+              style="font-size: 2rem;
+              margin-right: 8px"
+            >
+            </i>
+
+            <button
+              style="margin-right: 8px;"
+              type="button"
+              pButton
+              pRipple
+              pTooltip="Pausar"
+              tooltipPosition="top"
+              placeholder="Top"
+              icon="pi pi-play"
+              [rounded]="true" severity="warning"
+              (click)="changeStatus('pausado')">
+            </button>
+
+          }
+
+          @case ('pausado') {
+
+            <i
+              pTooltip="Tarea pausada"
+              tooltipPosition="left"
+              placeholder="Top"
+              class="pi pi-cog"
+              style="font-size: 2rem;
+              margin-right: 8px"
+            >
+            </i>
+
+            <button
+              style="margin-right: 8px;"
+              type="button"
+              pButton
+              pRipple
+              pTooltip="Reanudar"
+              tooltipPosition="top"
+              placeholder="Top"
+              icon="pi pi-refresh"
+              [rounded]="true" severity="help"
+              (click)="changeStatus('reanudado')">
+            </button>
+
+          }
+          @case ( 'iniciado' ) {
+
+            <i
+              pTooltip="Tarea iniciada"
+              tooltipPosition="left"
+              placeholder="Top"
+              class="pi pi-spin pi-cog"
+              style="font-size: 2rem;
+              margin-right: 8px"
+            >
+            </i>
+
+            <button
+              style="margin-right: 8px;"
+              type="button"
+              pButton
+              pRipple
+              pTooltip="Pausar"
+              tooltipPosition="top"
+              placeholder="Top"
+              icon="pi pi-pause"
+              [rounded]="true" severity="warning"
+              (click)="changeStatus('pausado')">
+            </button>
+
+          }
+          @default {
+            <button
+            style="margin-right: 8px;"
+            type="button"
+            pButton
+            pRipple
+            pTooltip="Iniciar"
+            tooltipPosition="top"
+            placeholder="Top"
+            icon="pi pi-play"
+            [rounded]="true" severity="info"
+            (click)="changeStatus('iniciado')">
+            </button>
+          }
+        }
+
+        <button
+          style="margin-right: 8px;"
+          type="button"
+          pButton
+          pRipple
+          pTooltip="Detalles"
+          tooltipPosition="right"
+          placeholder="Top"
+          (click)="opendDialog($event)"
+          icon="pi pi-clipboard"
+          [rounded]="true" severity="success">
+        </button>
+
+      </div>
+
+    </div>
+    <div class="border-2 border-dashed border-gray-300 h-36 flex">
+      <!-- Contenedor izquierdo (25% del ancho) -->
+      <div class="w-1/4 bg-gray-200 p-4">
+        <!-- Aquí va el contenido del contenedor izquierdo -->
+        <!-- <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima inventore corrupti aut, necessitatibus numquam optio perferendis harum quo sapiente sequi. Iusto reiciendis tenetur vitae similique velit architecto consequatur, rerum optio?</p> -->
+        <div class="grid grid-cols-5 grid-rows-5 gap-4">
+          <div>
+            jdhakjdhakdjjdad
+          </div>
+          <div class="row-start-2">
+            jakdhakjdhakdj
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Contenedor derecho (75% del ancho) -->
+      <div class="w-3/4 bg-gray-100 p-4">
+        <!-- Aquí va la pequeña descripción o contenido derecho -->
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempore reprehenderit fugiat dolorum labore qui nihil expedita facere a cupiditate libero pariatur quas, aperiam architecto veritatis officiis, commodi dolorem minima eveniet?</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONTENEDOR PARA MOSTRAR EL COMPONENTE DENTRO DEL DIALOG -->
+<div *ngIf="visible()" class="card flex justify-content-center">
+    <!-- <p-button (onClick)="showDialog()" label="Show" /> -->
+  <p-dialog
+    header="Actividades Realizadas"
+    [modal]="true"
+    [(visible)]="visible"
+    [style]="{ width: '70rem' }"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+    [maximizable]="true"
+    [draggable]="false"
+    [resizable]="false">
+    <app-task-dialog-details></app-task-dialog-details>
+  </p-dialog>
+
+</div>

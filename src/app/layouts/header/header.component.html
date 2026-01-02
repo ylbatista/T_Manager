@@ -1,0 +1,66 @@
+<header class="fixed top-0 left-0 w-full z-50 bg-gray-800 text-white shadow-md">
+  <div class="container mx-auto px-4 py-3 flex items-center justify-between mt-2">
+    <!-- Logo o título y botón de menú para móviles -->
+    <div class="flex items-center">
+      <button (click)="toggleSidebar.emit()" class="mr-4 lg:hidden">
+        <i class="material-icons">menu</i>
+      </button>
+      <div class="text-xl font-bold">Task Managger</div>
+    </div>
+
+    <!-- Botones adicionales (visibles en pantallas medianas y grandes) -->
+    <div class="hidden md:flex space-x-2 lg:space-x-4">
+      <button class="px-2 py-1 lg:px-3 lg:py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-300">
+        Botón 1
+      </button>
+      <button class="px-2 py-1 lg:px-3 lg:py-2 bg-green-500 text-white rounded hover:bg-green-600 transition duration-300">
+        Botón 2
+      </button>
+      <button class="px-2 py-1 lg:px-3 lg:py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 transition duration-300">
+        Botón 3
+      </button>
+      <button class="px-2 py-1 lg:px-3 lg:py-2 bg-red-500 text-white rounded hover:bg-red-600 transition duration-300">
+        Botón 4
+      </button>
+    </div>
+
+    <!-- Iconos de notificación y perfil -->
+    <div class="flex items-center space-x-2 lg:space-x-4">
+      <!-- Icono de notificación -->
+      <button class="relative p-2 text-gray-300 hover:text-white transition duration-300">
+        <i class="material-icons">notifications</i>
+        <span class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">
+          3
+        </span>
+      </button>
+
+      <!-- Menú de perfil -->
+      <div class="relative" (clickOutside)="isProfileMenuOpen = false">
+        <button
+          (click)="toggleProfileMenu()"
+          class="flex items-center focus:outline-none"
+          aria-haspopup="true"
+          [attr.aria-expanded]="isProfileMenuOpen"
+        >
+          <img
+            src="https://via.placeholder.com/40"
+            alt="Foto de perfil"
+            class="w-8 h-8 lg:w-10 lg:h-10 rounded-full border-2 border-gray-300"
+          />
+        </button>
+        @if (isProfileMenuOpen) {
+          <div class="absolute right-0 mt-2 w-48 bg-gray-700 rounded-md shadow-lg py-1 z-10">
+            <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-600 flex items-center">
+              <i class="material-icons mr-2 text-gray-400">lock</i>
+              Cambiar contraseña
+            </a>
+            <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-600 flex items-center">
+              <i class="material-icons mr-2 text-gray-400">exit_to_app</i>
+              Cerrar sesión
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</header>
